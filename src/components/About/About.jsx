@@ -64,7 +64,8 @@ const About = () => {
                
                {/* Foreground technical panel */}
                <motion.div 
-                 className="absolute inset-0 border-2 border-accent/40 rounded-2xl bg-surface-light/50 dark:bg-surface-dark/50 backdrop-blur-md flex items-center justify-center shadow-2xl"
+                 className="absolute inset-0 border-2 border-accent/40 rounded-2xl bg-surface-light/50 dark:bg-surface-dark/50 flex items-center justify-center shadow-2xl"
+                 style={{ WebkitBackdropFilter: 'blur(12px)', backdropFilter: 'blur(12px)' }}
                  animate={{ rotate: [-2, 2, -2] }}
                  transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
                >
@@ -98,11 +99,17 @@ const About = () => {
                   </div>
                </motion.div>
                
-               {/* Technical Labels */}
-               <div className="absolute -right-6 top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-3 z-20">
+               {/* Technical Labels — use logical properties for RTL */}
+               <div
+                 className="absolute top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-3 z-20"
+                 style={{ insetInlineEnd: '-1.5rem' }}
+               >
                  {t('graphics.infrastructure')}
                </div>
-               <div className="absolute -left-10 bottom-1/3 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform -rotate-6 z-20">
+               <div
+                 className="absolute bottom-1/3 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform -rotate-6 z-20"
+                 style={{ insetInlineStart: '-2.5rem' }}
+               >
                  {t('graphics.certified_experts')}
                </div>
             </div>

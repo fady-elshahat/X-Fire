@@ -89,9 +89,9 @@ ${formData.message}`;
           </div>
           
           {/* Form */}
-          <div className="bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-2xl p-8 md:p-10 shadow-lg">
+          <div className="bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 md:p-10 shadow-lg">
             <form className="space-y-6" onSubmit={handleSubmit}>
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-medium text-text-light dark:text-text-dark">
                     {t('contact.name')}
@@ -119,7 +119,7 @@ ${formData.message}`;
                 </div>
               </div>
               
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="email" className="text-sm font-medium text-text-light dark:text-text-dark">
                     {t('contact.email')}

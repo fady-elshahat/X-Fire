@@ -17,6 +17,17 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu on resize to desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const toggleLanguage = () => {
     const newLang = i18n.language === 'ar' ? 'en' : 'ar';
     i18n.changeLanguage(newLang);
@@ -31,11 +42,23 @@ const Header = () => {
     { name: t('nav.contact'), href: '#contact' },
   ];
 
+  const isAr = i18n.language === 'ar';
+
   return (
-    <header className={`fixed w-full z-50 transition-all duration-300 select-none ${isScrolled ? 'bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
-      <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
+    <header
+      className={`fixed w-full z-50 transition-all duration-300 select-none ${
+        isScrolled
+          ? 'bg-surface-light/95 dark:bg-surface-dark/95 shadow-sm py-3'
+          : 'bg-transparent py-5'
+      }`}
+      style={{
+        WebkitBackdropFilter: isScrolled ? 'blur(12px)' : 'none',
+        backdropFilter: isScrolled ? 'blur(12px)' : 'none',
+      }}
+    >
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 flex justify-between items-center">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2 group">
+        <a href="#home" className="flex items-center gap-2 group flex-shrink-0">
           <div className="w-10 h-10 bg-accent rounded-sm flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
             <span className="text-white font-bold text-xl leading-none font-inter tracking-tighter">XF</span>
           </div>
@@ -43,55 +66,78 @@ const Header = () => {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          <ul className="flex gap-6">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+          <ul className="flex gap-4 lg:gap-6">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <a href={link.href} className="text-sm font-medium hover:text-accent transition-colors duration-200">
+                <a href={link.href} className="text-sm font-medium hover:text-accent transition-colors duration-200 whitespace-nowrap">
                   {link.name}
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="flex items-center gap-4 ms-4 ps-4 border-s border-gray-300 dark:border-gray-700">
-            <button onClick={toggleLanguage} className="flex items-center gap-1 text-sm font-medium hover:text-accent transition-colors" aria-label="Toggle language">
+          <div className="flex items-center gap-3 lg:gap-4 ms-3 lg:ms-4 ps-3 lg:ps-4 border-s border-gray-300 dark:border-gray-700">
+            <button
+              onClick={toggleLanguage}
+              className="flex items-center gap-1 text-sm font-medium hover:text-accent transition-colors whitespace-nowrap"
+              aria-label="Toggle language"
+            >
               <Globe size={18} />
-              <span className="font-inter font-medium">{i18n.language === 'ar' ? 'EN' : 'عربي'}</span>
+              <span className="font-inter font-medium">{isAr ? 'EN' : 'عربي'}</span>
             </button>
-            <button onClick={toggleTheme} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle theme">
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              aria-label="Toggle theme"
+            >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
           </div>
         </nav>
 
         {/* Mobile Menu Toggle */}
-        <div className="md:hidden flex items-center gap-4">
-          <button onClick={toggleTheme} className="p-2">
+        <div className="md:hidden flex items-center gap-2">
+          <button onClick={toggleTheme} className="p-2" aria-label="Toggle theme">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2">
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2"
+            aria-label="Toggle menu"
+          >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile Nav — full opaque overlay so page content never bleeds through */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full glass-panel border-t border-gray-200 dark:border-gray-800 flex flex-col py-4 px-6 gap-4 shadow-lg">
+        <div
+          className="md:hidden absolute top-full start-0 w-full border-t border-gray-200 dark:border-gray-800 flex flex-col py-4 px-6 gap-1 shadow-xl"
+          style={{
+            backgroundColor: theme === 'dark' ? '#1C1C1C' : '#F9F8F6',
+          }}
+        >
           {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              className="text-lg font-medium hover:text-accent transition-colors py-2 border-b border-gray-100 dark:border-gray-800"
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-base font-medium hover:text-accent transition-colors py-3 border-b border-gray-100 dark:border-gray-800 block"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {link.name}
             </a>
           ))}
-          <button onClick={() => { toggleLanguage(); setIsMobileMenuOpen(false); }} className="flex items-center gap-2 text-lg font-medium hover:text-accent py-2">
+          <button
+            onClick={() => {
+              toggleLanguage();
+              setIsMobileMenuOpen(false);
+            }}
+            className="flex items-center gap-2 text-base font-medium hover:text-accent py-3 mt-1"
+          >
             <Globe size={20} />
-            <span>{i18n.language === 'ar' ? 'Switch to English' : 'التبديل للعربية'}</span>
+            <span>{t('nav.switch_language')}</span>
           </button>
         </div>
       )}

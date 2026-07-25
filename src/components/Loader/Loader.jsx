@@ -48,8 +48,14 @@ const Loader = ({ onComplete }) => {
     >
       {/* Background Grid & Interactive Parallax Elements */}
       <div 
-        className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_20%,transparent_100%)] pointer-events-none transition-transform duration-700 ease-out"
-        style={{ transform: `translate(${mousePosition.x * -1}px, ${mousePosition.y * -1}px)` }}
+        className="absolute inset-0 pointer-events-none transition-transform duration-700 ease-out"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)',
+          backgroundSize: '4rem 4rem',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, #000 20%, transparent 100%)',
+          maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, #000 20%, transparent 100%)',
+          transform: `translate(${mousePosition.x * -1}px, ${mousePosition.y * -1}px)`
+        }}
       />
       
       {/* Central Animated Logo Container */}

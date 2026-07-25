@@ -5,6 +5,9 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   darkMode: 'class', // Enable class-based dark mode
+  future: {
+    hoverOnlyWhenSupported: true, // Prevents sticky hover states on iOS Safari touch
+  },
   theme: {
     extend: {
       colors: {

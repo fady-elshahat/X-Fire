@@ -30,16 +30,26 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-surface-light dark:to-surface-dark z-10" />
         
         {/* Subtle grid pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px)',
+            backgroundSize: '4rem 4rem',
+            WebkitMaskImage: 'radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%)',
+            maskImage: 'radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%)',
+          }}
+        />
         
-        {/* Abstract structural lines animation */}
+        {/* Abstract structural lines animation — use inset-inline to avoid RTL overflow */}
         <motion.div 
-          className="absolute top-1/4 right-[10%] w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] border border-accent/20 rounded-full"
+          className="absolute top-1/4 w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] border border-accent/20 rounded-full"
+          style={{ insetInlineEnd: '10%' }}
           animate={{ scale: [1, 1.05, 1], rotate: [0, 5, 0] }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         />
         <motion.div 
-          className="absolute top-1/4 right-[15%] w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] border border-accent/10 rounded-full"
+          className="absolute top-1/4 w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] border border-accent/10 rounded-full"
+          style={{ insetInlineEnd: '15%' }}
           animate={{ scale: [1, 1.1, 1], rotate: [0, -5, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
         />
@@ -105,7 +115,8 @@ const Hero = () => {
                
                {/* Foreground technical panel */}
                <motion.div 
-                 className="absolute inset-0 border-2 border-accent/40 rounded-2xl bg-surface-light/50 dark:bg-surface-dark/50 backdrop-blur-md flex items-center justify-center"
+                 className="absolute inset-0 border-2 border-accent/40 rounded-2xl bg-surface-light/50 dark:bg-surface-dark/50 flex items-center justify-center"
+                 style={{ WebkitBackdropFilter: 'blur(12px)', backdropFilter: 'blur(12px)' }}
                  animate={{ rotate: [-3, 0, -3] }}
                  transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
                >
@@ -139,11 +150,17 @@ const Hero = () => {
                   </div>
                </motion.div>
                
-               {/* Technical Labels */}
-               <div className="absolute -right-6 top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-6 z-20">
+               {/* Technical Labels — use insetInlineEnd/Start for RTL compatibility */}
+               <div
+                 className="absolute top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-6 z-20"
+                 style={{ insetInlineEnd: '-1.5rem' }}
+               >
                  {t('graphics.sigma_coating')}
                </div>
-               <div className="absolute -left-10 bottom-1/3 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform -rotate-3 z-20">
+               <div
+                 className="absolute bottom-1/3 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform -rotate-3 z-20"
+                 style={{ insetInlineStart: '-2.5rem' }}
+               >
                  {t('graphics.fire_resistance')}
                </div>
             </div>

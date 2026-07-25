@@ -5,10 +5,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Prevent horizontal overflow from decorative absolute-positioned elements */
+    overflow-x: hidden;
   }
 
   body {
     @apply transition-colors duration-300;
+    overflow-x: hidden;
   }
 
   /* Typography tweaks for Arabic */
@@ -19,12 +22,35 @@
   html[lang="en"] {
     font-family: 'Inter', sans-serif;
   }
+
+  /* Safari: ensure backdrop-filter works */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 @layer utilities {
-  .glass-panel {
-    @apply bg-white/5 backdrop-blur-lg border border-white/10 dark:bg-black/20 dark:border-white/5;
+  /* Mobile nav overlay — fully opaque background */
+  .mobile-nav-panel {
+    background-color: var(--mobile-nav-bg, #F9F8F6);
   }
-  
-  /* Logical properties utilities if needed, Tailwind has built in ones like ms-4, pe-4 etc. */
+
+  .dark .mobile-nav-panel {
+    background-color: #1C1C1C;
+  }
+
+  /* Safari-safe backdrop blur */
+  .safari-blur {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .glass-panel {
+    @apply bg-white/80 dark:bg-surface-dark/90 border border-gray-200 dark:border-gray-800;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Logical property shorthands for Safari < 15 */
+  /* Logical property utilities if needed, Tailwind has built in ones like ms-4, pe-4 etc. */
 }

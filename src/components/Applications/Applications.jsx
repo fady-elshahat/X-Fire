@@ -33,12 +33,12 @@ const Applications = () => {
           {contexts.map((ctx) => (
             <div 
               key={ctx.id} 
-              className="bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 p-8 rounded-xl flex flex-col items-center text-center group hover:border-accent/50 transition-colors"
+              className="bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 p-4 sm:p-6 md:p-8 rounded-xl flex flex-col items-center text-center group hover:border-accent/50 transition-colors"
             >
               <div className="text-gray-400 dark:text-gray-500 group-hover:text-accent transition-colors mb-4 transform group-hover:scale-110 duration-300">
                 {ctx.icon}
               </div>
-              <h3 className="text-lg md:text-xl font-semibold text-text-light dark:text-text-dark">
+              <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-text-light dark:text-text-dark">
                 {t(`applications.${ctx.id}`)}
               </h3>
             </div>

@@ -23,7 +23,7 @@ const Process = () => {
 
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-8 relative">
           {/* Connecting Line - Only visible on XL screens */}
-          <div className="hidden xl:block absolute top-12 left-1/8 right-1/8 h-[2px] bg-gray-200 dark:bg-gray-800 z-0"></div>
+          <div className="hidden xl:block absolute top-12 left-[12.5%] right-[12.5%] h-[2px] bg-gray-200 dark:bg-gray-800 z-0"></div>
           
           {steps.map((step, index) => (
             <div key={step.id} className="relative z-10 flex flex-col items-center text-center group">

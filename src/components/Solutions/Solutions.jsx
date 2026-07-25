@@ -37,12 +37,12 @@ const Solutions = () => {
           {categories.map((cat) => (
             <div 
               key={cat.id} 
-              className="bg-surface-lightHover dark:bg-surface-darkHover border border-gray-200 dark:border-gray-800 p-8 rounded-xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-accent/30 group"
+              className="bg-surface-lightHover dark:bg-surface-darkHover border border-gray-200 dark:border-gray-800 p-5 sm:p-6 md:p-8 rounded-xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-accent/30 group"
             >
-              <div className="w-16 h-16 bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-lg flex items-center justify-center text-accent mb-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300 shadow-sm">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-lg flex items-center justify-center text-accent mb-5 group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300 shadow-sm">
                 {cat.icon}
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-text-light dark:text-text-dark group-hover:text-accent transition-colors">
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 text-text-light dark:text-text-dark group-hover:text-accent transition-colors">
                 {t(`solutions.categories.${cat.id}.name`)}
               </h3>
               <div className="mb-4">
@@ -53,7 +53,7 @@ const Solutions = () => {
                   {t(`solutions.categories.${cat.id}.protects`)}
                 </p>
               </div>
-              <div className="h-[1px] w-full bg-gradient-to-r from-gray-200 to-transparent dark:from-gray-800 my-4"></div>
+              <div className="h-[1px] w-full bg-gray-200 dark:bg-gray-800 my-4"></div>
               <p className="text-text-lightMuted dark:text-text-darkMuted leading-relaxed">
                 {t(`solutions.categories.${cat.id}.benefit`)}
               </p>
