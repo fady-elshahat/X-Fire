@@ -54,7 +54,8 @@ const About = () => {
           
           {/* Visual Concept */}
           <div className="w-full relative flex justify-center items-center">
-            <div className="relative w-full max-w-md aspect-square">
+            {/* px-8 on mobile gives room so rotating borders don't hit screen edges */}
+            <div className="relative w-full max-w-[260px] sm:max-w-sm lg:max-w-md aspect-square mx-auto">
                {/* Background abstract protective layer */}
                <motion.div 
                  className="absolute inset-0 border-2 border-accent/20 rounded-2xl transform rotate-6"
@@ -99,15 +100,15 @@ const About = () => {
                   </div>
                </motion.div>
                
-               {/* Technical Labels — use logical properties for RTL */}
+               {/* Technical Labels — hidden on mobile, shown from sm up where there's room */}
                <div
-                 className="absolute top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-3 z-20"
+                 className="hidden sm:block absolute top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-3 z-20"
                  style={{ insetInlineEnd: '-1.5rem' }}
                >
                  {t('graphics.infrastructure')}
                </div>
                <div
-                 className="absolute bottom-1/3 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform -rotate-6 z-20"
+                 className="hidden sm:block absolute bottom-1/3 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform -rotate-6 z-20"
                  style={{ insetInlineStart: '-2.5rem' }}
                >
                  {t('graphics.certified_experts')}
