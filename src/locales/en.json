@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "solutions": "Solutions",
+    "applications": "Applications",
+    "why_us": "Why X-Fire",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Integrated Fire Protection Solutions",
+    "subtitle": "We provide specialized 'Sigma' systems for material and surface treatment to enhance fire resistance and protect facilities at the highest engineering standards, preserving original appearance and quality.",
+    "cta_primary": "Explore Protection Systems",
+    "cta_secondary": "Request Technical Consultation"
+  },
+  "about": {
+    "title": "Your Trusted Technical Partner",
+    "description": "At X-Fire, we specialize in providing advanced engineering solutions for passive fire protection. Our systems rely on treating various materials with innovative 'Sigma' compounds that delay flame spread and reduce risks, without compromising the aesthetic or structural properties of the materials.",
+    "point1": "Specialized Engineering Expertise",
+    "point2": "Preservation of Material Quality & Appearance",
+    "point3": "Compliance with Industrial Safety Standards"
+  },
+  "solutions": {
+    "title": "Sigma Protection Categories",
+    "subtitle": "Specialized systems suited for all applications and materials",
+    "categories": {
+      "textile": {
+        "name": "Sigma Textile",
+        "protects": "Curtains, carpets, upholstery fabrics, tents",
+        "benefit": "Prevents rapid ignition and maintains the softness and appearance of fabrics."
+      },
+      "wood": {
+        "name": "Sigma Wood",
+        "protects": "Wood cladding, furniture, decorative elements",
+        "benefit": "Provides an invisible protective layer that delays wood combustion and preserves its pores."
+      },
+      "cables": {
+        "name": "Sigma Cables",
+        "protects": "Electrical wiring, power lines, cable pathways",
+        "benefit": "Prevents fire transmission through wiring and protects infrastructure."
+      },
+      "straw": {
+        "name": "Sigma Straw",
+        "protects": "Pergolas, resort shades, natural fibers",
+        "benefit": "Treats highly flammable materials making them safe for outdoor and commercial use."
+      },
+      "foam": {
+        "name": "Sigma Foam",
+        "protects": "Sofas, mattresses, acoustic insulation, padded seating",
+        "benefit": "Transforms foam from a highly flammable material into a flame-resistant one."
+      },
+      "walls": {
+        "name": "Sigma Walls",
+        "protects": "Cement walls, gypsum boards, partitions, suspended ceilings",
+        "benefit": "Enhances the ability of walls to contain fire and reduce thermal emissions."
+      },
+      "steel": {
+        "name": "Sigma Steel",
+        "protects": "Metal structures, industrial facilities, safes",
+        "benefit": "Intumescent coating that protects the metal structure from premature collapse under high temperatures."
+      }
+    }
+  },
+  "applications": {
+    "title": "Usage Contexts",
+    "hospitality": "Hospitality and Resorts",
+    "commercial": "Commercial and Interior Spaces",
+    "residential": "Luxury Residential Projects",
+    "industrial": "Industrial Facilities",
+    "electrical": "Electrical Infrastructure",
+    "architectural": "Architectural and Decorative Finishes"
+  },
+  "why_us": {
+    "title": "Why Choose X-Fire?",
+    "points": [
+      "Specialized treatment tailored for each material",
+      "Active contribution to delaying fire spread",
+      "Enhanced containment capacity and response time",
+      "Complete preservation of original appearance and finish",
+      "Suitable for a wide range of sectors",
+      "Professional approach based on consultation and technical assessment"
+    ]
+  },
+  "process": {
+    "title": "Our Process",
+    "step1": {
+      "title": "Understand",
+      "desc": "Study project requirements and the required level of protection."
+    },
+    "step2": {
+      "title": "Assess",
+      "desc": "Inspect and evaluate the quality of materials and surfaces on-site."
+    },
+    "step3": {
+      "title": "Recommend",
+      "desc": "Determine the most appropriate Sigma system for treatment and application."
+    },
+    "step4": {
+      "title": "Execute & Support",
+      "desc": "Professional treatment along with technical reports and continuous support."
+    }
+  },
+  "contact": {
+    "title": "Request Technical Consultation",
+    "subtitle": "Contact us to discuss your project requirements, or to request a site visit and technical assessment.",
+    "name": "Name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone Number",
+    "message": "Project Details or Inquiry",
+    "submit": "Submit Request",
+    "info_email": "info@x-fire.com",
+    "info_phone": "+971 00 000 0000"
+  },
+  "footer": {
+    "rights": "All rights reserved © X-Fire",
+    "desc": "Advanced Protection for Materials and Surfaces",
+    "developed_by": "Developed by"
+  },
+  "graphics": {
+    "brand": "X-Fire Systems",
+    "sigma_coating": "Sigma Coating",
+    "fire_resistance": "Fire Resistance",
+    "material_preserved": "Material Preserved",
+    "quality_assured": "Quality Assured",
+    "infrastructure": "Infrastructure",
+    "certified_experts": "Certified Experts",
+    "scroll": "Scroll"
+  }
+}

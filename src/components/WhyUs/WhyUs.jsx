@@ -1,0 +1,99 @@
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { CheckCircle2, Layers, Sparkles, ShieldCheck } from 'lucide-react';
+import { motion } from 'framer-motion';
+const WhyUs = () => {
+  const { t } = useTranslation();
+  
+  // Need to handle points array dynamically
+  const pointsKeys = [0, 1, 2, 3, 4, 5];
+
+  return (
+    <section id="why-us" className="py-24 relative overflow-hidden">
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="flex flex-col lg:flex-row gap-16 items-center">
+          
+          <div className="w-full lg:w-1/2 relative flex justify-center items-center">
+            <div className="relative w-full max-w-md aspect-square">
+               {/* Background abstract protective layer */}
+               <motion.div 
+                 className="absolute inset-0 border-2 border-accent/20 rounded-2xl transform rotate-6"
+                 animate={{ rotate: [6, 10, 6] }}
+                 transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+               ></motion.div>
+               
+               {/* Foreground technical panel */}
+               <motion.div 
+                 className="absolute inset-0 border-2 border-accent/40 rounded-2xl bg-surface-light/50 dark:bg-surface-dark/50 backdrop-blur-md flex items-center justify-center shadow-2xl"
+                 animate={{ rotate: [-2, 2, -2] }}
+                 transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+               >
+                  <div className="w-3/4 h-3/4 border border-accent/30 rounded-full flex items-center justify-center relative overflow-hidden">
+                     {/* Core Protection Glow */}
+                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(194,59,34,0.1)_0%,transparent_70%)]"></div>
+                     <Layers size={110} strokeWidth={1} className="text-accent relative z-10" />
+                     
+                     {/* Animated abstract sparks/quality indicators */}
+                     <motion.div 
+                       className="absolute text-accent/60 top-1/3 right-1/4"
+                       animate={{ scale: [1, 1.2, 1], opacity: [0.4, 1, 0.4] }}
+                       transition={{ duration: 3, repeat: Infinity }}
+                     >
+                       <Sparkles size={24} />
+                     </motion.div>
+                     <motion.div 
+                       className="absolute text-accent/60 bottom-1/3 left-1/4"
+                       animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.9, 0.3] }}
+                       transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                     >
+                       <ShieldCheck size={28} />
+                     </motion.div>
+                     
+                     {/* Scanning pulse effect representing quality assessment */}
+                     <motion.div
+                       className="absolute inset-4 border-2 border-accent/20 rounded-full"
+                       animate={{ scale: [0.8, 1.1, 0.8], opacity: [0, 0.6, 0] }}
+                       transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                     />
+                  </div>
+               </motion.div>
+               
+               {/* Technical Labels */}
+               <div className="absolute -right-6 top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-3 z-20">
+                 {t('graphics.material_preserved')}
+               </div>
+               <div className="absolute -left-10 bottom-1/3 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform -rotate-6 z-20">
+                 {t('graphics.quality_assured')}
+               </div>
+            </div>
+          </div>
+          
+          <div className="w-full lg:w-1/2">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-8 h-[2px] bg-accent"></span>
+              <span className="uppercase tracking-wider text-sm font-semibold text-accent">{t('nav.why_us')}</span>
+            </div>
+            
+            <h2 className="text-3xl md:text-5xl font-bold mb-10 text-text-light dark:text-text-dark leading-tight">
+              {t('why_us.title')}
+            </h2>
+            
+            <div className="grid gap-6">
+              {pointsKeys.map((idx) => (
+                <div key={idx} className="flex gap-4 p-4 rounded-xl hover:bg-surface-lightHover dark:hover:bg-surface-darkHover transition-colors border border-transparent hover:border-gray-200 dark:hover:border-gray-800">
+                  <CheckCircle2 className="text-accent flex-shrink-0 mt-1" size={24} />
+                  <p className="text-lg text-text-light dark:text-text-dark font-medium">
+                    {t(`why_us.points.${idx}`)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default WhyUs;

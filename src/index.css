@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply transition-colors duration-300;
+  }
+
+  /* Typography tweaks for Arabic */
+  html[lang="ar"] {
+    font-family: 'Cairo', sans-serif;
+  }
+  
+  html[lang="en"] {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 dark:bg-black/20 dark:border-white/5;
+  }
+  
+  /* Logical properties utilities if needed, Tailwind has built in ones like ms-4, pe-4 etc. */
+}
