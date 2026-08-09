@@ -111,12 +111,28 @@
     "message": "Project Details or Inquiry",
     "submit": "Submit Request",
     "info_email": "info@x-fire.com",
-    "info_phone": "+971 00 000 0000"
+    "info_phone": "+20 127 138 5835",
+    "facebook": "Facebook Page",
+    "whatsapp": "WhatsApp",
+    "submit_success": "Your request was sent successfully! We will contact you via WhatsApp shortly.",
+    "submit_error": "An error occurred while sending. Please try again or contact us directly."
   },
   "footer": {
     "rights": "All rights reserved © X-Fire",
     "desc": "Advanced Protection for Materials and Surfaces",
     "developed_by": "Developed by"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions About Sigma Treatment",
+    "subtitle": "Answers to the most common questions from contractors, developers, and hospitality companies",
+    "q1": "How long does Sigma treatment last?",
+    "a1": "Sigma treatment typically lasts between 5 to 10 years depending on the material type, usage conditions, and surrounding environment. A periodic inspection every 3 years is recommended to ensure the protection remains effective, with retreatment available if needed.",
+    "q2": "Does the treatment change the appearance or color of the material?",
+    "a2": "No. Sigma systems are specifically designed to preserve the original aesthetic appearance of treated materials. The compounds are transparent or semi-transparent and are applied in a way that does not affect the texture, color, or original finish of the material.",
+    "q3": "Are Sigma systems compatible with international safety standards?",
+    "a3": "Yes. Sigma systems are compatible with passive fire protection requirements according to approved engineering standards. Clients can be provided with detailed technical reports proving the protection level for each treated material.",
+    "q4": "What materials can be treated with Sigma systems?",
+    "a4": "Sigma systems cover seven main material categories: textiles (curtains, carpets, and fabrics), wood and decorative elements, electrical cables and wiring, straw and natural fibers, foam and padded materials, walls and suspended ceilings, and metal and steel structures."
   },
   "graphics": {
     "brand": "X-Fire Systems",

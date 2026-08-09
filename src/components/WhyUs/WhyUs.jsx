@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Layers, Sparkles, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
+
 const WhyUs = () => {
   const { t } = useTranslation();
   
@@ -13,7 +14,8 @@ const WhyUs = () => {
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
           
-          <div className="w-full lg:w-1/2 relative flex justify-center items-center">
+          {/* Decorative Graphic — purely visual, hidden from screen readers */}
+          <div className="w-full lg:w-1/2 relative flex justify-center items-center" aria-hidden="true">
             <div className="relative w-full max-w-[260px] sm:max-w-sm lg:max-w-md aspect-square mx-auto">
                {/* Background abstract protective layer */}
                <motion.div 
@@ -30,11 +32,9 @@ const WhyUs = () => {
                  transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
                >
                   <div className="w-3/4 h-3/4 border border-accent/30 rounded-full flex items-center justify-center relative overflow-hidden">
-                     {/* Core Protection Glow */}
                      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(194,59,34,0.1)_0%,transparent_70%)]"></div>
                      <Layers size={110} strokeWidth={1} className="text-accent relative z-10" />
                      
-                     {/* Animated abstract sparks/quality indicators */}
                      <motion.div 
                        className="absolute text-accent/60 top-1/3 right-1/4"
                        animate={{ scale: [1, 1.2, 1], opacity: [0.4, 1, 0.4] }}
@@ -50,7 +50,7 @@ const WhyUs = () => {
                        <ShieldCheck size={28} />
                      </motion.div>
                      
-                     {/* Scanning pulse effect representing quality assessment */}
+                     {/* Scanning pulse effect */}
                      <motion.div
                        className="absolute inset-4 border-2 border-accent/20 rounded-full"
                        animate={{ scale: [0.8, 1.1, 0.8], opacity: [0, 0.6, 0] }}
@@ -76,7 +76,7 @@ const WhyUs = () => {
           </div>
           
           <div className="w-full lg:w-1/2">
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-4" aria-hidden="true">
               <span className="w-8 h-[2px] bg-accent"></span>
               <span className="uppercase tracking-wider text-sm font-semibold text-accent">{t('nav.why_us')}</span>
             </div>
@@ -88,7 +88,7 @@ const WhyUs = () => {
             <div className="grid gap-6">
               {pointsKeys.map((idx) => (
                 <div key={idx} className="flex gap-4 p-4 rounded-xl hover:bg-surface-lightHover dark:hover:bg-surface-darkHover transition-colors border border-transparent hover:border-gray-200 dark:hover:border-gray-800">
-                  <CheckCircle2 className="text-accent flex-shrink-0 mt-1" size={24} />
+                  <CheckCircle2 className="text-accent flex-shrink-0 mt-1" size={24} aria-hidden="true" />
                   <p className="text-lg text-text-light dark:text-text-dark font-medium">
                     {t(`why_us.points.${idx}`)}
                   </p>

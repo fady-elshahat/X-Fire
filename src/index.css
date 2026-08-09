@@ -23,6 +23,18 @@
     font-family: 'Inter', sans-serif;
   }
 
+  /* ===================================================
+     GLOBAL FOCUS-VISIBLE RING
+     Provides a clear, high-contrast keyboard focus
+     indicator on all interactive elements.
+     Uses :focus-visible so mouse clicks are unaffected.
+  =================================================== */
+  :focus-visible {
+    outline: 2px solid #C23B22; /* accent red */
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
   /* Safari: ensure backdrop-filter works */
   * {
     -webkit-tap-highlight-color: transparent;
@@ -50,7 +62,23 @@
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
+}
 
-  /* Logical property shorthands for Safari < 15 */
-  /* Logical property utilities if needed, Tailwind has built in ones like ms-4, pe-4 etc. */
+/* =====================================================
+   PREFERS-REDUCED-MOTION
+   Respects users who have requested reduced motion
+   in their OS accessibility settings. Disables all
+   CSS transitions and animations site-wide.
+   Framer Motion also reads this via its own hook,
+   but this ensures CSS-only animations are covered.
+===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

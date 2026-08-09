@@ -2,20 +2,21 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck, Layers, Settings, Building2, HardHat, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
+
 const About = () => {
   const { t } = useTranslation();
 
   const features = [
     {
-      icon: <Settings size={28} className="text-accent" />,
+      icon: <Settings size={28} className="text-accent" aria-hidden="true" />,
       text: t('about.point1')
     },
     {
-      icon: <Layers size={28} className="text-accent" />,
+      icon: <Layers size={28} className="text-accent" aria-hidden="true" />,
       text: t('about.point2')
     },
     {
-      icon: <ShieldCheck size={28} className="text-accent" />,
+      icon: <ShieldCheck size={28} className="text-accent" aria-hidden="true" />,
       text: t('about.point3')
     }
   ];
@@ -27,7 +28,7 @@ const About = () => {
           
           {/* Content */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-4" aria-hidden="true">
               <span className="w-8 h-[2px] bg-accent"></span>
               <span className="uppercase tracking-wider text-sm font-semibold text-accent">{t('nav.about')}</span>
             </div>
@@ -43,7 +44,10 @@ const About = () => {
             <ul className="space-y-6">
               {features.map((feature, index) => (
                 <li key={index} className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-lg bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <div
+                    className="w-14 h-14 rounded-lg bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 flex items-center justify-center flex-shrink-0 shadow-sm"
+                    aria-hidden="true"
+                  >
                     {feature.icon}
                   </div>
                   <span className="text-lg font-medium text-text-light dark:text-text-dark">{feature.text}</span>
@@ -52,9 +56,8 @@ const About = () => {
             </ul>
           </div>
           
-          {/* Visual Concept */}
-          <div className="w-full relative flex justify-center items-center">
-            {/* px-8 on mobile gives room so rotating borders don't hit screen edges */}
+          {/* Visual Concept — purely decorative graphic, hidden from screen readers */}
+          <div className="w-full relative flex justify-center items-center" aria-hidden="true">
             <div className="relative w-full max-w-[260px] sm:max-w-sm lg:max-w-md aspect-square mx-auto">
                {/* Background abstract protective layer */}
                <motion.div 
@@ -71,11 +74,9 @@ const About = () => {
                  transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
                >
                   <div className="w-3/4 h-3/4 border border-accent/30 rounded-full flex items-center justify-center relative overflow-hidden">
-                     {/* Core Protection Glow */}
                      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(194,59,34,0.1)_0%,transparent_70%)]"></div>
                      <Building2 size={110} strokeWidth={1} className="text-accent relative z-10" />
                      
-                     {/* Animated abstract indicators */}
                      <motion.div 
                        className="absolute text-accent/60 top-1/3 right-1/4"
                        animate={{ scale: [1, 1.2, 1], opacity: [0.4, 1, 0.4] }}
@@ -91,7 +92,6 @@ const About = () => {
                        <Award size={28} />
                      </motion.div>
                      
-                     {/* Scanning pulse effect */}
                      <motion.div
                        className="absolute inset-4 border-2 border-accent/20 rounded-full"
                        animate={{ scale: [0.8, 1.1, 0.8], opacity: [0, 0.6, 0] }}
@@ -100,7 +100,7 @@ const About = () => {
                   </div>
                </motion.div>
                
-               {/* Technical Labels — hidden on mobile, shown from sm up where there's room */}
+               {/* Technical Labels */}
                <div
                  className="hidden sm:block absolute top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-3 z-20"
                  style={{ insetInlineEnd: '-1.5rem' }}

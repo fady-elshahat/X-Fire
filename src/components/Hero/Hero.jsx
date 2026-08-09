@@ -25,8 +25,8 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden pt-20">
-      {/* Background Architectural Elements */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* Background Architectural Elements — purely decorative, hidden from screen readers */}
+      <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-surface-light dark:to-surface-dark z-10" />
         
         {/* Subtle grid pattern */}
@@ -40,7 +40,7 @@ const Hero = () => {
           }}
         />
         
-        {/* Abstract structural lines animation — use inset-inline to avoid RTL overflow */}
+        {/* Abstract structural lines animation */}
         <motion.div 
           className="absolute top-1/4 w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] border border-accent/20 rounded-full"
           style={{ insetInlineEnd: '10%' }}
@@ -63,7 +63,7 @@ const Hero = () => {
             initial="hidden"
             animate="visible"
           >
-            <motion.div variants={itemVariants} className="flex items-center gap-3 mb-6">
+            <motion.div variants={itemVariants} className="flex items-center gap-3 mb-6" aria-hidden="true">
               <span className="w-12 h-[2px] bg-accent"></span>
               <span className="uppercase tracking-widest text-sm font-semibold text-accent">{t('graphics.brand')}</span>
             </motion.div>
@@ -85,25 +85,26 @@ const Hero = () => {
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
               <a 
                 href="#solutions" 
-                className="inline-flex items-center justify-center px-8 py-4 bg-accent text-white font-medium hover:bg-accent-hover transition-colors shadow-lg shadow-accent/20"
+                className="inline-flex items-center justify-center px-8 py-4 bg-accent text-white font-medium hover:bg-accent-hover transition-colors shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent"
               >
                 {t('hero.cta_primary')}
               </a>
               <a 
                 href="#contact" 
-                className="inline-flex items-center justify-center px-8 py-4 bg-transparent border border-gray-300 dark:border-gray-600 hover:border-text-light dark:hover:border-text-dark font-medium transition-colors"
+                className="inline-flex items-center justify-center px-8 py-4 bg-transparent border border-gray-300 dark:border-gray-600 hover:border-text-light dark:hover:border-text-dark font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 {t('hero.cta_secondary')}
               </a>
             </motion.div>
           </motion.div>
 
-          {/* Custom SVG Graphic for Large Screens */}
+          {/* Custom SVG Graphic for Large Screens — purely decorative */}
           <motion.div 
             className="hidden lg:flex justify-center items-center relative"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.5 }}
+            aria-hidden="true"
           >
             <div className="relative w-full max-w-md aspect-square">
                {/* Background abstract protective layer */}
@@ -150,7 +151,7 @@ const Hero = () => {
                   </div>
                </motion.div>
                
-               {/* Technical Labels — use insetInlineEnd/Start for RTL compatibility */}
+               {/* Technical Labels */}
                <div
                  className="absolute top-1/4 bg-white dark:bg-surface-darkHover border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-text-lightMuted dark:text-text-darkMuted shadow-xl transform rotate-6 z-20"
                  style={{ insetInlineEnd: '-1.5rem' }}
@@ -168,12 +169,13 @@ const Hero = () => {
         </div>
       </div>
       
-      {/* Scroll indicator */}
+      {/* Scroll indicator — decorative only */}
       <motion.div 
         className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-text-lightMuted dark:text-text-darkMuted"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
+        aria-hidden="true"
       >
         <span className="text-xs uppercase tracking-widest">{t('graphics.scroll')}</span>
         <motion.div 

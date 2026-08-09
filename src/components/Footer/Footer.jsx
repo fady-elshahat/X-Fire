@@ -47,7 +47,7 @@ const Footer = () => {
                   <Linkedin size={13} />
                 </a>
                 <a 
-                  href="https://wa.me/201272115242" 
+                  href="https://wa.me/201271385835" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="hover:text-accent transition-colors"

@@ -19,7 +19,7 @@ const Applications = () => {
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-4" aria-hidden="true">
               <span className="w-8 h-[2px] bg-accent"></span>
               <span className="uppercase tracking-wider text-sm font-semibold text-accent">{t('nav.applications')}</span>
             </div>
@@ -35,7 +35,15 @@ const Applications = () => {
               key={ctx.id} 
               className="bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 p-4 sm:p-6 md:p-8 rounded-xl flex flex-col items-center text-center group hover:border-accent/50 transition-colors"
             >
-              <div className="text-gray-400 dark:text-gray-500 group-hover:text-accent transition-colors mb-4 transform group-hover:scale-110 duration-300">
+              {/*
+                The icon is purely decorative here — the h3 text label below it
+                is the accessible name for this card. aria-hidden prevents
+                screen readers from double-announcing redundant content.
+              */}
+              <div
+                className="text-gray-400 dark:text-gray-500 group-hover:text-accent transition-colors mb-4 transform group-hover:scale-110 duration-300"
+                aria-hidden="true"
+              >
                 {ctx.icon}
               </div>
               <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-text-light dark:text-text-dark">
